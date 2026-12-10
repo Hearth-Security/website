@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Security</title>
+<meta name="description" content="Hearth finds the app behind pop-up ads on Android phones and removes it, with the owner's OK. Hearth Desktop for phone repair shops; the Hearth phone app is coming to Google Play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, plain-spoken, everyday; for older phone owners, their families and repair shops
+   IDEA the Hearth app icon itself: a warm orange hearth, a cream roof over a phone, calm and safe
+   PICTURE a phone running Hearth ("This app is causing your ads") with ad pop-ups drifting away
+   COLOUR brand orange #e8621c field, deep ember #8f2d08, cream #fdebd6, warm ink #2a1a12
+   TYPE Figtree 800 display + Figtree 400/600 text, 18px body for older readers
+   LAYOUT laptop: orange band, title top-left with buttons, phone to the right; phone: title, phone, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1410);--ink:light-dark(#2a1a12,#f6e9dc);--soft:light-dark(#6b5446,#c9b3a3);--panel:light-dark(#fdf3ea,#2a1d16);--line:light-dark(#efdccb,#3d2b21);--or:#e8621c;--ember:#8f2d08;--cream:#fdebd6;--link:light-dark(#b8460f,#ffa66b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px;line-height:1.25}
+p{margin:.6em 0 0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:14px max(5vw,16px);background:linear-gradient(120deg,#f4873f,#e05a17)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:22px;margin-right:auto}
+.brand svg{width:40px;height:40px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav .links a{color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:8px 0}
+nav .links a:hover{text-decoration:underline}
+.hero{background:linear-gradient(160deg,#e05a17 0%,#c4460f 60%,#a8380b 100%);color:#fff;padding-top:clamp(24px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,62px)}
+.hero .lead{font-size:clamp(19px,1.8vw,22px);max-width:34em;color:#fff4ea}
+.hero .copy{padding-bottom:clamp(36px,5vw,80px)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;border:2px solid transparent}
+.btn.main{background:var(--cream);color:var(--ember)}
+.btn.main:hover{background:#fff}
+.btn.ghost{border-color:#ffd9bf;color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:16px;color:#ffe2cc}
+.stage{position:relative;height:clamp(440px,44vw,540px);display:flex;justify-content:center;align-items:flex-end}
+.phone{position:relative;z-index:2;width:min(300px,78vw);height:100%;background:#1b120d;border-radius:42px 42px 0 0;padding:14px 14px 0;box-shadow:0 0 0 2px #3a2518,-18px 0 0 -6px rgba(0,0,0,.12)}
+.screen{height:100%;background:#fffaf5;border-radius:30px 30px 0 0;color:#2a1a12;padding:18px 16px 0;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.sbar{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#6b5446}
+.apphead{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.apphead svg{width:34px;height:34px}
+.card{background:#fff;border:2px solid #f1dccb;border-radius:20px;padding:14px}
+.card .t{font-weight:800;font-size:19px;line-height:1.2}
+.row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.ico{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#43b0ff,#1d6fd8);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.row b{display:block;font-size:17px}
+.row span{font-size:14px;color:#6b5446}
+.fix{background:var(--or);color:#fff;border-radius:16px;min-height:60px;display:grid;place-items:center;font-weight:800;font-size:21px;box-shadow:0 4px 0 var(--ember)}
+.keep{text-align:center;font-weight:600;color:#8f2d08;font-size:16px}
+.ad{position:absolute;z-index:3;width:150px;border-radius:12px;background:#fff;color:#222;font:700 13px/1.25 system-ui,sans-serif;padding:10px 10px 10px 12px;box-shadow:0 6px 0 rgba(0,0,0,.18);border:1px solid #ddd}
+.ad i{display:block;font-style:normal;font-weight:400;color:#777;font-size:11px;margin-top:3px}
+.ad .x{position:absolute;top:4px;right:7px;color:#999;font-weight:400}
+.ad.a1{left:2%;top:16%;transform:rotate(-7deg);background:#fff27a}
+.ad.a2{right:0;top:38%;transform:rotate(6deg)}
+.ad.a3{left:6%;top:60%;transform:rotate(4deg);background:#ff5a5a;color:#fff;border-color:#e33}
+.ad.a3 i{color:#ffe0e0}
+@media (prefers-reduced-motion:no-preference){.ad{animation:away 1.6s ease-in 1.2s forwards}.ad.a2{animation-delay:1.5s}.ad.a3{animation-delay:1.8s}}
+@keyframes away{to{opacity:0;translate:0 60px;scale:.85}}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:32px}
+.find{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.find .n{font-size:clamp(40px,4.5vw,52px);font-weight:800;color:var(--or);line-height:1;white-space:nowrap}
+.find .n small{font-size:18px;color:var(--soft);font-weight:600;margin-left:6px}
+.find h3{margin-top:14px}
+.find p{color:var(--soft);font-size:17px}
+.note{font-size:15px;color:var(--soft);margin-top:18px}
+.intro{max-width:44em;color:var(--soft)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.steps ol{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
+.steps li svg{width:52px;height:52px}
+.steps li p{margin-top:4px;color:var(--soft);font-size:17px}
+.win{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 14px 0 -6px var(--line)}
+.win .bar{background:#2a1a12;color:#f6e9dc;font-size:14px;font-weight:600;padding:10px 14px;display:flex;gap:8px;align-items:center}
+.win .bar svg{width:20px;height:20px}
+.win .body{padding:18px}
+.win .ok{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;font-size:19px}
+.win .ok span{color:#2e8b57;white-space:nowrap}
+.win table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.win td{padding:9px 6px;border-top:1px solid var(--line)}
+.win td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--link)}
+.win .go{margin-top:14px;background:var(--or);color:#fff;border-radius:12px;min-height:50px;display:grid;place-items:center;font-weight:800}
+.warm{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.promise{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.promise li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:18px}
+.promise li::before{content:"";width:26px;height:26px;margin-top:2px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.soon{display:inline-block;margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:600;font-size:16px}
+.dl{background:linear-gradient(140deg,#2a1a12,#3d2418);color:#fdebd6}
+.dl .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.dl h2{color:#fff}
+.dl p{color:#e9d3c1}
+.dl .box{background:#fdebd6;color:#2a1a12;border-radius:22px;padding:24px}
+.dl .box .v{font-size:28px;font-weight:800}
+.dl .box dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:14px 0 18px;font-size:16px}
+.dl .box dt{color:#6b5446}
+.dl .box dd{margin:0;font-weight:600}
+.dl .btn.main{background:var(--or);color:#fff;width:100%}
+.dl .btn.main:hover{background:#d4520f}
+.dl .btn:focus-visible{outline-color:var(--or)}
+.need{margin:18px 0 0;padding-left:1.2em;color:#e9d3c1}
+.need li{margin-top:6px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:16px;color:var(--soft)}
+footer .brand{color:var(--ink);font-size:19px;margin:0}
+footer .brand svg{width:32px;height:32px}
+@media(max-width:860px){.hero .wrap,.steps,.two,.dl .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:8px}.stage{height:440px}}
+@media(max-width:600px){nav .links{gap:2px 16px;width:100%}nav .links a{font-size:16px}.ad{width:128px;font-size:12px}.stage{height:400px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f68d45"/><stop offset="1" stop-color="#b8390c"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbb57a"/><stop offset="1" stop-color="#f06a1c"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="url(#g)"/>
+      <path d="M13 28 32 10l19 18" fill="none" stroke="#fdebd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 55c-8.5 0-13-5.6-13-12.2 0-6.5 4.5-11.7 7.3-17.4 1.2 3.6 3 5.6 4.6 6.3-.3-4.4 3-10 6.6-12.4-.6 5.5 2.6 9.7 4.9 13.4 2 3.2 2.6 6 2.6 9.6C45 49.6 40.5 55 32 55z" fill="#fff"/>
+      <path d="M32 51.5c-3.6 0-6-2.4-6-5.6 0-3.2 2.4-5.7 3.8-8.2.5 1.6 1.4 2.5 2.2 2.8.1-2.1 1.4-4 2.8-5 0 2.6 1.6 4.4 2.4 6 .6 1.2.9 2.4.9 4.4 0 3.2-2.5 5.6-6.1 5.6z" fill="url(#g2)"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<nav aria-label="Main">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Hearth Security</a>
+  <div class="links">
+    <a href="#finds">What it finds</a>
+    <a href="#shops">For repair shops</a>
+    <a href="#families">For families</a>
+    <a href="#download">Download</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Hearth finds the app behind your phone's pop-up ads, and removes it</h1>
+      <p class="lead">Built at a phone repair counter for older Android owners and the shops that help them. Plain words, no scare tactics, and nothing removed without your OK.</p>
+      <div class="btns">
+        <a class="btn main" href="#download">Get Hearth Desktop for your shop</a>
+        <a class="btn ghost" href="#shops">See how it works</a>
+      </div>
+      <div class="facts"><span>For Windows 10 and 11</span><span>Works over a USB cable</span><span>Tested on real customer phones</span></div>
+    </div>
+    <div class="stage" aria-label="A phone running Hearth while pop-up ads disappear">
+      <div class="ad a1"><span class="x">×</span>Your phone is SLOW! Clean now<i>Sponsored</i></div>
+      <div class="ad a2"><span class="x">×</span>Battery 98% damaged<i>Tap to fix</i></div>
+      <div class="ad a3"><span class="x">×</span>3 viruses found!<i>Sponsored</i></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><span>100%</span></div>
+          <div class="apphead"><svg aria-hidden="true"><use href="#logo"/></svg>Hearth</div>
+          <div class="card">
+            <div class="t">This app is causing your ads</div>
+            <div class="row"><div class="ico">S</div><div><b>Snap Cleaner</b><span>Showed ads over your other apps this week</span></div></div>
+          </div>
+          <div class="fix">Fix my phone</div>
+          <div class="keep">Keep it anyway</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="finds">
+  <div class="wrap">
+    <h2>What Hearth has found on real phones</h2>
+    <p class="intro">Every rule in Hearth comes from phones brought into a repair shop. These are real counts from single phones, checked by a technician before anything was removed.</p>
+    <div class="finds">
+      <article class="find"><div class="n">324<small>in a week</small></div><h3>Full-screen ads after every call</h3><p>A fake contacts app named "#Contacts" covered the screen each time a call ended.</p></article>
+      <article class="find"><div class="n">225<small>a day</small></div><h3>Ads on the lock screen</h3><p>Headline feeds that come preinstalled by some phone carriers. Hearth turns them off.</p></article>
+      <article class="find"><div class="n">170<small>times</small></div><h3>Home button taken over</h3><p>A "news" app jumped in front of the home screen whenever its owner pressed Home.</p></article>
+      <article class="find"><div class="n">8<small>apps</small></div><h3>"Cleaner" apps that pile up</h3><p>One scary ad leads to another download. Hearth spots several cleaners arriving within days.</p></article>
+      <article class="find"><div class="n">2,625<small>screens</small></div><h3>Ads in disguise</h3><p>Ad screens hidden under another company's name so ordinary scanners miss them.</p></article>
+      <article class="find"><div class="n">14<small>apps</small></div><h3>Removed in one visit</h3><p>A single cleanup at the counter, checked again afterwards to make sure none came back.</p></article>
+    </div>
+    <p class="note">Numbers are from Hearth's own field tests in 2026. App names are shown as they appeared on the phone.</p>
+  </div>
+</section>
+
+<section class="band warm" id="shops">
+  <div class="wrap">
+    <h2>For repair shops: one cable, one click</h2>
+    <p class="intro">Hearth Desktop runs on your counter PC. The customer keeps their phone, photos and accounts; only the bad apps go.</p>
+    <div class="steps">
+      <ol>
+        <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="var(--or)"/><rect x="18" y="9" width="16" height="26" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M26 35v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Plug the phone in</h3><p>Turn on USB debugging, connect a cable, and Hearth sees the phone.</p></div></li>
+        <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="var(--or)"/><circle cx="23" cy="23" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="m30 30 9 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Hearth checks every app</h3><p>It reads a week of screen history to see which app actually showed the ads, not just which ones look odd.</p></div></li>
+        <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="var(--or)"/><path d="m15 27 7 7 15-16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>The customer says OK, Hearth cleans</h3><p>Apps are removed together, and an undo file is saved for every change in case something was wanted.</p></div></li>
+      </ol>
+      <div class="win" aria-label="Hearth Desktop window example">
+        <div class="bar"><svg aria-hidden="true"><use href="#logo"/></svg>Hearth Desktop</div>
+        <div class="body">
+          <div class="ok">Galaxy A03s connected <span>9 to remove</span></div>
+          <table>
+            <tr><td>Daily News Launcher</td><td>Takes over Home</td></tr>
+            <tr><td>Snap Clean</td><td>Hidden ad screens</td></tr>
+            <tr><td>Email Fast</td><td>Secret home screen</td></tr>
+            <tr><td>PDF Reader Pro</td><td>Ads over other apps</td></tr>
+          </table>
+          <div class="go">Clean this phone</div>
+          <p class="note" style="margin-top:10px">Example screen; app names shortened.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="families">
+  <div class="wrap two">
+    <div>
+      <h2>For families: one button on the phone</h2>
+      <p>The Hearth phone app checks the phone each time it is opened and asks a simple question: "Did you install this?" If an app is causing ads, the answer is one big button, "Fix my phone".</p>
+      <span class="soon">Coming to Google Play</span>
+    </div>
+    <div>
+      <h3>Our promises</h3>
+      <ul class="promise">
+        <li>No ads in Hearth, ever.</li>
+        <li>We never sell personal information.</li>
+        <li>Nothing is removed without the owner's OK.</li>
+        <li>We don't read messages, photos, contacts or accounts.</li>
+        <li>No fake "speed boost" numbers or scary warnings.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band dl" id="download">
+  <div class="wrap">
+    <div>
+      <h2>Download Hearth Desktop</h2>
+      <p>For repair shops and technicians. Hearth Desktop updates itself: each update is signed, and it only installs a file that matches.</p>
+      <ul class="need">
+        <li>A Windows 10 or 11 PC and a USB cable</li>
+        <li>An Android phone with USB debugging turned on</li>
+        <li>Windows may say "unknown publisher" the first time. Choose "More info", then "Run anyway".</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="v">Version 1.2.3</div>
+      <dl><dt>Released</dt><dd>December 10, 2026</dd><dt>Size</dt><dd>66 MB</dd><dt>File</dt><dd>Windows installer (.msi)</dd></dl>
+      <a class="btn main" href="https://github.com/Hearth-Security/hearth-updates/releases/download/desktop-1.2.3/Hearth-Desktop-1.2.3.msi">Download for Windows</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Hearth Security</a>
+    <span>© 2026 Hearth Security · hearthsecurity.net</span>
+  </div>
+</footer>
+</body>
+</html>
