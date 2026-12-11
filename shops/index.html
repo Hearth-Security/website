@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For repair shops · Hearth Security</title>
+<meta name="description" content="A guide to Hearth Desktop for phone repair shops: what it does, what it never does, what you need, and answers to common questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1410);--ink:light-dark(#2a1a12,#f6e9dc);--soft:light-dark(#6b5446,#c9b3a3);--panel:light-dark(#fdf3ea,#2a1d16);--line:light-dark(#efdccb,#3d2b21);--or:#e8621c;--link:light-dark(#b8460f,#ffa66b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:14px max(5vw,16px);background:linear-gradient(120deg,#f4873f,#e05a17)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:22px;margin-right:auto}
+.brand svg{width:40px;height:40px}
+nav .links a{color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:8px 0}
+main{max-width:46rem;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:1.8em 0 .4em}
+h1{font-size:clamp(32px,4.5vw,46px);margin-top:0}
+h2{font-size:26px}
+h3{font-size:20px}
+.meta{color:var(--soft);font-size:16px}
+.short{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 24px 14px;margin-top:24px}
+.short h2{margin-top:.8em}
+li{margin-top:.4em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;background:var(--or);color:#fff}
+.btn:hover{background:#d4520f}
+.never li::marker{content:"✕  ";color:var(--or);font-weight:800}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:600;font-size:19px;cursor:pointer}
+details p{margin:.6em 0 0}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--soft);font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f68d45"/><stop offset="1" stop-color="#b8390c"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbb57a"/><stop offset="1" stop-color="#f06a1c"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="url(#g)"/>
+      <path d="M13 28 32 10l19 18" fill="none" stroke="#fdebd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 55c-8.5 0-13-5.6-13-12.2 0-6.5 4.5-11.7 7.3-17.4 1.2 3.6 3 5.6 4.6 6.3-.3-4.4 3-10 6.6-12.4-.6 5.5 2.6 9.7 4.9 13.4 2 3.2 2.6 6 2.6 9.6C45 49.6 40.5 55 32 55z" fill="#fff"/>
+      <path d="M32 51.5c-3.6 0-6-2.4-6-5.6 0-3.2 2.4-5.7 3.8-8.2.5 1.6 1.4 2.5 2.2 2.8.1-2.1 1.4-4 2.8-5 0 2.6 1.6 4.4 2.4 6 .6 1.2.9 2.4.9 4.4 0 3.2-2.5 5.6-6.1 5.6z" fill="url(#g2)"/>
+    </symbol>
+  </defs>
+</svg>
+<nav aria-label="Main">
+  <a class="brand" href="/"><svg aria-hidden="true"><use href="#logo"/></svg>Hearth Security</a>
+  <div class="links"><a href="/">Home</a></div>
+</nav>
+<main>
+  <h1>Hearth Desktop for repair shops</h1>
+  <p class="meta">A short guide for technicians and shop owners · Questions: <a href="mailto:support@hearthsecurity.net">support@hearthsecurity.net</a></p>
+
+  <p>Customers bring in phones that are "full of ads" all the time. Usually one or two apps cause it, but finding them by hand takes a long time. Hearth Desktop finds the apps that are actually showing the ads and removes them with the customer's OK. The customer keeps their phone, photos and accounts.</p>
+
+  <section class="short">
+    <h2>What you need</h2>
+    <ul>
+      <li>A Windows 10 or 11 PC and a USB cable</li>
+      <li>The customer's Android phone with <strong>USB debugging</strong> turned on (Settings → About phone → tap "Build number" 7 times, then Developer options → USB debugging)</li>
+      <li>The customer's OK to check the phone</li>
+    </ul>
+    <p><a class="btn" href="/#download">Download Hearth Desktop</a></p>
+  </section>
+
+  <h2>A typical visit</h2>
+  <ol>
+    <li><strong>Plug the phone in.</strong> Tap "Allow" on the phone when it asks about USB debugging. Hearth Desktop shows the phone's name.</li>
+    <li><strong>Scan.</strong> Hearth checks every app and the phone's recent screen history to see which apps actually showed the ads, not just which ones look suspicious.</li>
+    <li><strong>Talk it through.</strong> Hearth lists the apps to remove in plain words, such as "showed ads over other apps" or "takes over the Home button". It also lists a few apps worth asking about, like "Did you install this?"</li>
+    <li><strong>Clean.</strong> With the customer's OK, Hearth turns off all the bad apps at once so they can't fight back, then removes them. Lock-screen ad feeds that came with the phone are turned off instead of removed.</li>
+    <li><strong>Finish.</strong> Hearth checks again to make sure nothing came back. You can save a PDF report for your records, and you can install the free Hearth phone app so the customer stays protected at home.</li>
+  </ol>
+
+  <h2>What Hearth Desktop never does</h2>
+  <ul class="never">
+    <li>It never removes anything without the customer's OK.</li>
+    <li>It never reads messages, photos, contacts, accounts or browsing history.</li>
+    <li>It never uploads anything about your shop, your customers or their phones. Reports stay on your PC.</li>
+    <li>It never connects to a phone over the internet. It works only over a USB cable, at your counter.</li>
+    <li>It never shows ads and never sells anyone's information.</li>
+  </ul>
+
+  <h2>Things it catches that are easy to miss</h2>
+  <ul>
+    <li><strong>Ads after every call:</strong> fake phone and contacts apps that cover the screen when a call ends. Hearth can tell these apart from a real phone app the customer chose.</li>
+    <li><strong>Lock-screen ads:</strong> headline feeds that some carriers preinstall.</li>
+    <li><strong>Home button takeovers</strong> and hidden "second home screens".</li>
+    <li><strong>Ads in disguise:</strong> ad screens hidden under another company's name.</li>
+    <li><strong>Remote-control scams:</strong> apps like AnyDesk or TeamViewer let someone else control the phone. On their own, Hearth just asks about them, because family members use them to help. If one was installed during a phone call, which is how fake "bank" or "tech support" callers work, Hearth marks it for removal and reminds you to tell the customer to call their bank using the number on the back of their card.</li>
+    <li><strong>Notification spam:</strong> if banners keep coming from apps the customer wants to keep, the Silence button turns off just those apps' notifications.</li>
+  </ul>
+
+  <h2>Questions shops ask</h2>
+  <details>
+    <summary>What if we remove something the customer wanted?</summary>
+    <p>Hearth saves an undo file for every change. Anything it turned off can be switched back on, and removed apps can be installed again from the Play Store. Apps that came with the phone are never fully deleted, so they can always be brought back.</p>
+  </details>
+  <details>
+    <summary>Does the PC need the internet?</summary>
+    <p>Only to download Hearth's updates and a free Android connection tool from Google the first time. Checking and cleaning a phone happens over the USB cable.</p>
+  </details>
+  <details>
+    <summary>Which phones does it work with?</summary>
+    <p>Android phones with USB debugging turned on. Hearth was built and tested on real customer phones, mostly Samsung Galaxy models. iPhones aren't supported.</p>
+  </details>
+  <details>
+    <summary>Why does Windows say "unknown publisher"?</summary>
+    <p>Hearth is a new company and doesn't have a Windows publisher certificate yet. Choose "More info", then "Run anyway". Updates after that are checked by Hearth itself: each one is signed, and Hearth Desktop installs only a file that matches.</p>
+  </details>
+  <details>
+    <summary>How does it stay up to date?</summary>
+    <p>Hearth Desktop checks for updates when it starts and every few hours, and shows an "Update now" button when one is ready. Detection rules update the same way.</p>
+  </details>
+  <details>
+    <summary>Do we have to keep customer records?</summary>
+    <p>No. Each time Hearth cleans a phone it saves a short log and the undo file on your PC, and it makes a PDF report only if you ask for one. They never leave your PC, and you can delete them whenever you like. See our <a href="/privacy/">privacy policy</a> for exactly what's in them.</p>
+  </details>
+  <details>
+    <summary>Can we use Hearth in our shop?</summary>
+    <p>Yes. Download it from our home page. If you have questions or want help getting started, email <a href="mailto:support@hearthsecurity.net">support@hearthsecurity.net</a>.</p>
+  </details>
+</main>
+<footer><span>© 2026 Hearth Security · hearthsecurity.net</span><span><a href="/privacy/">Privacy policy</a> · <a href="/">Back to home</a></span></footer>
+</body>
+</html>
